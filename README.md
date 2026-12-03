@@ -9,6 +9,19 @@ Deep Learning for Visual Recognition, Aarhus University, Group 27
 
 PlantVillage (Pepper, Potato and Tomato subset) from Kaggle: https://www.kaggle.com/datasets/emmarex/plantdisease
 
+## Main code: `src/Experiments_v2.ipynb`
+
+The main notebook. Every experiment, analysis, figure and the final test evaluation was run from
+it, and it is saved with its output. It imports the modules in `src/` (table below). Its sections:
+
+1. Setup, data loading and sanity checks
+2. Data checks, leakage checks and the leaf-grouped split
+3. Running an experiment and analysing the runs
+4. Reduced training sets and the method comparison
+5. Background swap, saliency and corner-classifier checks
+6. Report figures
+7. Final test evaluation
+
 ## Modules (`src/`)
 
 | File | What to look at |
@@ -38,7 +51,7 @@ Cell names refer to the first comment line or heading of a cell in `src/Experime
 | Background swap (Figure 5, Table 3) | "Background swap and saliency checks" section | `runs/background_swap_E0ga.json`, `background_swap_E0ga_hull.json`, `background_swap_E2.json`, `background_swap_E2_hull.json` |
 | Background swap on the 5% models | "Background swap (hull mask) for the 5% models" | `runs/background_swap_frac_f05_hull.json` |
 | Saliency score and randomisation check | "Saliency scoring", "Saliency comparison", "Randomisation sanity check" | `runs/saliency_score_E0ga.json`, `saliency_score_E2.json`, `saliency_randomisation_E0ga.json` |
-| Test set (Table 4) | "4. Final test evaluation" (run once, at the end) | `runs/*_test.json`, `frac_f*/runs/*_test.json` |
+| Test set (Table 4) | "4. Final test evaluation" | `runs/*_test.json`, `frac_f*/runs/*_test.json` |
 | Report figures 1 to 5 | "Report figures 1 to 5" | `figures/` |
 
 ## Experiment IDs
@@ -66,4 +79,3 @@ the test-set evaluation. `experiment_log.csv` has one row per run.
 | `frac_f*/src/Experiments_v2.ipynb` | Copy of the main notebook as run for that data fraction |
 | `runs/background_test_E0ga.json`, `runs/background_test_E2.json` | Earlier background test (leaf only and background only), not used in the report |
 | `splits_v1.json`, `splits_v2_dedup.json`, `splits_v3_b64.json`, `split_groups_v3*.csv` | Earlier splits, kept for traceability. `splits.json` is the final one |
-| `results_E0.json` | First baseline result |
