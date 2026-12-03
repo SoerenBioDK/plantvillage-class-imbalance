@@ -34,26 +34,6 @@ it, and it is saved with its output. It imports the modules in `src/` (table bel
 | `sanity_checks.py` | Checks run before training: data statistics, split overlap and class order, initial loss close to ln(15), overfitting one batch, class-weight order |
 | `experiment_log.py` | Writes one row per run to `runs/experiment_log.csv` |
 
-## Report section to code and results
-
-Cell names refer to the first comment line or heading of a cell in `src/Experiments_v2.ipynb`.
-
-| Report | Notebook cells | Result files |
-|---|---|---|
-| Data, leakage check and leaf-grouped split (Methods 3.1) | "Duplicate-image check", the "Leakage check" cells, "Leaf-grouped split v4" (final split), "Split consistency", "Leaf-group check 1 and 2" | `splits.json` (final split), `split_groups_v4.csv`, `runs/leaf_group_nn_check.json`, `runs/group_check_montage.png` |
-| Sanity checks | "1. Data loading and sanity checks" | printed output in the notebook |
-| Baseline protocol: constant vs cosine learning rate, BatchNorm diagnosis (Results 4.1) | "BatchNorm diagnosis of the seed 123 collapse", "BatchNorm control", "BatchNorm recalibration on the E0ga checkpoints" | `runs/E0.json`, `E0g.json`, `E0g2.json`, `E0ga.json` and their `_curves.png` / `_confusion.png` |
-| Full training set (Table 1, 100%) | "2. Run the experiment", "Pooled recall and precision per class", "E2 versus E0ga" | `runs/E0ga.json`, `E1a.json`, `E1b.json`, `E1c.json`, `E2.json` |
-| Reduced training data (Table 1, Figures 2 and 3) | "Fraction splits", "Baseline (cosine lr) trained on 25, 10, 5 and 2 percent", "E1a, E1b and E1c trained on one data fraction", "Method comparison at one fraction" (Fisher tests) | `runs/E0f25.json` to `E0f02.json`, `frac_f10/runs/`, `frac_f05/runs/`, `frac_f02/runs/` |
-| Re-training of oversampling at 2% | "Re-train E1c at 2%" | `frac_f02/runs/E1c_original.json`, `frac_f02/runs/experiment_log_before_retrain.csv` |
-| Grad-CAM (Figure 4) | "Grad-CAM for one checkpoint" | `runs/E0ga_gradcam_seed0.png`, `runs/E0ga_gradcam_seed42.png` |
-| Corner classifier | "Corner-patch classifier" | `runs/corner_patch_test.json` |
-| Background swap (Figure 5, Table 3) | "Background swap and saliency checks" section | `runs/background_swap_E0ga.json`, `background_swap_E0ga_hull.json`, `background_swap_E2.json`, `background_swap_E2_hull.json` |
-| Background swap on the 5% models | "Background swap (hull mask) for the 5% models" | `runs/background_swap_frac_f05_hull.json` |
-| Saliency score and randomisation check | "Saliency scoring", "Saliency comparison", "Randomisation sanity check" | `runs/saliency_score_E0ga.json`, `saliency_score_E2.json`, `saliency_randomisation_E0ga.json` |
-| Test set (Table 4) | "4. Final test evaluation" | `runs/*_test.json`, `frac_f*/runs/*_test.json` |
-| Report figures 1 to 5 | "Report figures 1 to 5" | `figures/` |
-
 ## Experiment IDs
 
 | ID | Meaning |
@@ -65,17 +45,15 @@ Cell names refer to the first comment line or heading of a cell in `src/Experime
 | E1a / E1b / E1c | Weighted loss / focal loss / oversampling |
 | E2 | Stronger augmentation (random crop, rotation, colour jitter) |
 | E0f25, E0f10, E0f05, E0f02 | Baseline on 25, 10, 5 and 2 percent of the training data |
-## Result files
 
-Each `<experiment>.json` holds, per seed, the training history and the validation accuracy,
-macro-F1, per-class report, confusion matrix and predictions. Files ending in `_test.json` hold
-the test-set evaluation. `experiment_log.csv` has one row per run.
+## Folders and files
 
-## Other files
-
-| File or folder | Content |
+| Folder or file | Content |
 |---|---|
+| `src/` | The main notebook and the modules |
+| `runs/` | Results for the full training set and the reduced-data baselines: one `<experiment>.json` per experiment (per seed: training history, validation metrics, per-class report, confusion matrix, predictions), `_test.json` files with the test results, `experiment_log.csv`, and the background, saliency and corner-classifier results. `background_test_*.json` is an earlier background test (leaf only and background only), not used in the report |
+| `frac_f10/`, `frac_f05/`, `frac_f02/` | E1a, E1b and E1c trained on 10, 5 and 2 percent of the training data: results in `runs/` and the notebook as run in `src/` |
+| `figures/` | Report figures 1 to 5 (PDF and PNG) |
+| `splits.json`, `split_groups_v4.csv` | Final leaf-grouped split and the leaf group of each image |
+| `splits_v1.json`, `splits_v2_dedup.json`, `splits_v3_b64.json`, `split_groups_v3.csv` | Earlier splits, used by E0 and E0g |
 | `random_split.ipynb` | Unzips the data and makes the first random split (used for E0) |
-| `frac_f*/src/Experiments_v2.ipynb` | Copy of the main notebook as run for that data fraction |
-| `runs/background_test_E0ga.json`, `runs/background_test_E2.json` | Earlier background test (leaf only and background only), not used in the report |
-| `splits_v1.json`, `splits_v2_dedup.json`, `splits_v3_b64.json`, `split_groups_v3*.csv` | Earlier splits, kept for traceability. `splits.json` is the final one |
